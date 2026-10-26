@@ -6,17 +6,17 @@ A quick reference guide for the five major AI coding CLI tools.
 
 | CLI | Vendor | Version | Install |
 |-----|--------|---------|---------|
-| [GitHub Copilot CLI](#github-copilot-cli) | GitHub | v1.0.98 | `npm install -g @github/copilot` |
-| [OpenAI Codex CLI](#openai-codex-cli) | OpenAI | v0.163.0 | `npm install -g @openai/codex` |
-| [Claude Code CLI](#claude-code-cli) | Anthropic | v2.1.303 | `npm install -g @anthropic-ai/claude-code` |
-| [Gemini CLI](#gemini-cli) | Google | v0.64.0 | `npm install -g @google/gemini-cli` |
-| [Pi Coding Agent](#pi-coding-agent) | Earendil | v1.3.0 | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` |
+| [GitHub Copilot CLI](#github-copilot-cli) | GitHub | v1.0.103 | `npm install -g @github/copilot` |
+| [OpenAI Codex CLI](#openai-codex-cli) | OpenAI | v0.164.0 | `npm install -g @openai/codex` |
+| [Claude Code CLI](#claude-code-cli) | Anthropic | v2.1.310 | `npm install -g @anthropic-ai/claude-code` |
+| [Gemini CLI](#gemini-cli) | Google | v0.65.0 | `npm install -g @google/gemini-cli` |
+| [Pi Coding Agent](#pi-coding-agent) | Earendil | v1.4.0 | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` |
 
 ---
 
 ## GitHub Copilot CLI
 
-**Version:** v1.0.98
+**Version:** v1.0.103
 **Vendor:** GitHub
 **Documentation:** [docs.github.com/copilot](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli)
 **Command Reference:** [CLI Command Reference](https://docs.github.com/en/copilot/reference/cli-command-reference)
@@ -29,6 +29,7 @@ GitHub Copilot CLI is a terminal-native AI coding agent that brings Copilot's ag
 
 | Command | Description |
 |---------|-------------|
+| `/` | Search live across name, branch or working directory, repository, and session ID |
 | `/add-dir PATH` | Allow file access to a directory and load its `.github/skills` and `.github/agents` as trusted configurations |
 | `/after [DELAY PROMPT]`, `/after` | Schedule a non-recurring prompt, skill, or schedulable slash command; with no arguments, display the schedule manager; only available in experimental mode |
 | `/agent` | Browse and select from available agents |
@@ -129,7 +130,7 @@ GitHub Copilot CLI is a terminal-native AI coding agent that brings Copilot's ag
 
 ## OpenAI Codex CLI
 
-**Version:** v0.163.0
+**Version:** v0.164.0
 **Vendor:** OpenAI
 **Documentation:** [developers.openai.com/codex/cli](https://developers.openai.com/codex/cli)
 **Slash Commands Docs:** [Slash Commands Reference](https://developers.openai.com/codex/cli/slash-commands)
@@ -142,34 +143,69 @@ OpenAI Codex CLI is a lightweight, terminal-based coding agent that connects to 
 
 | Command | Description |
 |---------|-------------|
-| `/approve` | Approve one retry of a recent automatic-review denial, when automatic review is active |
-| `/cloud` | Run the chat in the cloud, when cloud execution is available |
-| `/cloud-environment` | Choose the cloud environment for the chat |
-| `/compact` | Compact the current chat's context |
-| `/fast` | Turn a catalog-provided Fast service tier on or off, when available |
-| `/feedback` | Open the feedback dialog to submit feedback and optionally include logs |
-| `/fork` | Copy a local chat into a new local chat |
-| `/goal` | Set a persistent goal for Codex to work toward |
-| `/ide-context` | Turn automatic IDE context on or off |
-| `/init` | Generate an `AGENTS.md` scaffold for the current project |
-| `/local` | Run the chat in your local workspace |
-| `/mcp` | Open MCP status to view connected servers |
-| `/memories` | Configure whether the chat can use or generate memories, when Memories is available |
-| `/model` | Choose the model for the current chat |
-| `/personality` | Choose how Codex responds, when the current model supports personalities |
-| `/plan` | Toggle plan mode for multi-step planning |
-| `/project` | Choose a project for new chats |
-| `/reasoning` | Choose the reasoning effort for the current chat |
-| `/review` | Start code review mode to review uncommitted changes or compare against a base branch |
-| `/side` | Start a temporary side chat without interrupting the main chat |
-| `/status` | Show the chat ID, context usage, and rate limits |
-| `/worktree` | Run the chat in a new Git worktree |
+| `/permissions` | Set what Codex can do without asking first |
+| `/ide` | Include open files, current selection, and other IDE context |
+| `/keymap` | Remap TUI keyboard shortcuts |
+| `/vim` | Toggle Vim mode for the composer |
+| `/setup-default-sandbox` | Set up the elevated agent sandbox (Windows only) |
+| `/agents` | Open the agent command center |
+| `/subagents` | Switch the active subagent thread |
+| `/apps` | Browse apps (connectors) and insert them into your prompt |
+| `/plugins` | Browse installed and discoverable plugins |
+| `/hooks` | View and manage lifecycle hooks |
+| `/clear` | Clear the terminal and start a fresh chat |
+| `/rename` | Rename the current chat |
+| `/archive` | Archive the current session |
+| `/delete` | Permanently delete the current session |
+| `/compact` | Summarize the visible chat to free tokens |
+| `/copy` | Copy the latest completed Codex output |
+| `/diff` | Show the Git diff, including files Git isn't tracking yet |
+| `/exit` | Exit the CLI (same as `/quit`) |
+| `/experimental` | Toggle experimental features |
+| `/approve` | Approve one retry of a recent auto review denial |
+| `/memories` | Configure memory use and generation |
+| `/skills` | Browse and use skills |
+| `/import` | Import Claude Code or Cursor setup, projects, and chats |
+| `/feedback` | Send logs to the Codex maintainers |
+| `/init` | Generate an `AGENTS.md` scaffold in the current directory |
+| `/logout` | Sign out of Codex |
+| `/mcp` | List configured Model Context Protocol (MCP) tools |
+| `/mention` | Attach a file to the chat |
+| `/model` | Choose the active model (and reasoning effort, when available) |
+| `/fast` | Toggle a Fast service tier when the model catalog exposes one |
+| `/plan` | Switch to plan mode and optionally send a prompt |
+| `/goal` | Set, edit, pause, resume, view, or clear a task goal |
+| `/ps` | Show background terminals and their recent output |
+| `/stop` | Stop all background terminals |
+| `/fork` | Fork the current chat into a new chat |
+| `/app` | Continue the current session in the ChatGPT desktop app |
+| `/side`, `/btw` | Start an ephemeral side chat |
+| `/raw` | Toggle raw scrollback mode |
+| `/resume` | Resume a saved chat from your session list |
+| `/new` | Start a new chat inside the same CLI session |
+| `/quit` | Exit the CLI |
+| `/review` | Ask Codex to review your working tree |
+| `/status` | Display session configuration and token usage |
+| `/usage` | View account token usage or use a rate-limit reset |
+| `/debug-config` | Print config layer and requirements diagnostics |
+| `/statusline` | Configure TUI status-line fields interactively |
+| `/title` | Configure terminal window or tab title fields interactively |
+| `/theme` | Choose a syntax-highlighting theme |
+| `/pets`, `/pet` | Choose or hide a terminal pet |
+| `/tui` | Choose the terminal mode for the next launch |
+| `/export` | Export the conversation as Markdown |
+| `/recap` | Generate a summary of the current conversation |
+| `/cd` | Change the session's working directory |
+| `/pwd`, `/cwd` | Show the working directory |
+| `/worktree` | Start or continue a chat in a managed Git worktree |
+| `/daemon` | Open background server controls |
+| `/warnings` | View retained warnings and diagnostics |
 
 ---
 
 ## Claude Code CLI
 
-**Version:** v2.1.303
+**Version:** v2.1.310
 **Vendor:** Anthropic
 **Documentation:** [code.claude.com/docs](https://code.claude.com/docs/en/overview)
 **Commands Docs:** [Built-in Commands](https://code.claude.com/docs/en/commands)
@@ -306,7 +342,7 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 
 ## Gemini CLI
 
-**Version:** v0.64.0
+**Version:** v0.65.0
 **Vendor:** Google
 **Documentation:** [geminicli.com/docs](https://geminicli.com/docs/)
 **Commands Docs:** [Commands Reference](https://geminicli.com/docs/reference/commands)
@@ -362,7 +398,7 @@ Gemini CLI is an open-source AI agent by Google that brings the power of Gemini 
 
 ## Pi Coding Agent
 
-**Version:** v1.3.0
+**Version:** v1.4.0
 **Vendor:** Earendil
 **Documentation:** [pi.dev/docs](https://pi.dev/docs/latest)
 **Commands Docs:** [Slash Commands](https://pi.dev/docs/latest/slash-commands)
@@ -396,6 +432,7 @@ Pi is an open-source, minimal terminal coding agent harness. Its core stays smal
 | `/share` | Upload the session and return a viewer link |
 | `/bug [description]` | Prepare a private bug report for the Pi developers |
 | `/trust` | Save a project trust decision for future Pi processes |
+| `/mcp` | Manage MCP servers: sign in, reconnect, enable or disable, and change exposure |
 | `/reload` | Reload keybindings, extensions, skills, templates, themes, and context files |
 | `/hotkeys` | Show active keyboard shortcuts |
 | `/changelog` | Show changelog entries |
