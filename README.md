@@ -6,17 +6,17 @@ A quick reference guide for the five major AI coding CLI tools.
 
 | CLI | Vendor | Version | Install |
 |-----|--------|---------|---------|
-| [GitHub Copilot CLI](#github-copilot-cli) | GitHub | v1.0.103 | `npm install -g @github/copilot` |
-| [OpenAI Codex CLI](#openai-codex-cli) | OpenAI | v0.164.0 | `npm install -g @openai/codex` |
-| [Claude Code CLI](#claude-code-cli) | Anthropic | v2.1.310 | `npm install -g @anthropic-ai/claude-code` |
-| [Gemini CLI](#gemini-cli) | Google | v0.65.0 | `npm install -g @google/gemini-cli` |
+| [GitHub Copilot CLI](#github-copilot-cli) | GitHub | v1.0.105 | `npm install -g @github/copilot` |
+| [OpenAI Codex CLI](#openai-codex-cli) | OpenAI | v0.166.0 | `npm install -g @openai/codex` |
+| [Claude Code CLI](#claude-code-cli) | Anthropic | v2.1.316 | `npm install -g @anthropic-ai/claude-code` |
+| [Gemini CLI](#gemini-cli) | Google | v0.66.0 | `npm install -g @google/gemini-cli` |
 | [Pi Coding Agent](#pi-coding-agent) | Earendil | v1.4.0 | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` |
 
 ---
 
 ## GitHub Copilot CLI
 
-**Version:** v1.0.103
+**Version:** v1.0.105
 **Vendor:** GitHub
 **Documentation:** [docs.github.com/copilot](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli)
 **Command Reference:** [CLI Command Reference](https://docs.github.com/en/copilot/reference/cli-command-reference)
@@ -35,7 +35,7 @@ GitHub Copilot CLI is a terminal-native AI coding agent that brings Copilot's ag
 | `/agent` | Browse and select from available agents |
 | `/app` | Open the current session in the GitHub Copilot app (requires version 1.1.3 or later), or show the download URL if the app is not installed |
 | `/ask QUESTION`, `/btw QUESTION` | Ask a quick side question without adding to the conversation history |
-| `/allow-all [off\|auto\|show]`, `/yolo [off\|auto\|show]` | Enable all permissions (tools, paths, and URLs); aliases for `/permissions allow-all` |
+| `/allow-all [on\|off\|show]`, `/yolo [on\|off\|show]` | Enable all permissions (tools, paths, and URLs); aliases for `/permissions allow-all` |
 | `/autopilot [OBJECTIVE]`, `/goal [OBJECTIVE]` | Start or refocus experimental autopilot mode, optionally setting an objective or AI-credit cap |
 | `/changelog [summarize] [VERSION\|last N\|since VERSION]`, `/release-notes [summarize] [VERSION\|last N\|since VERSION]` | Display the CLI changelog |
 | `/chronicle <standup\|tips\|improve\|reindex\|skills create\|skills review\|skills status>` | Use session history tools and insights, including drafting, reviewing, and tracking repository skill proposals |
@@ -98,7 +98,8 @@ GitHub Copilot CLI is a terminal-native AI coding agent that brings Copilot's ag
 | `/rubber-duck [PROMPT]` | Consult the rubber duck agent for a second opinion on plans, code, and tests |
 | `/sandbox [config\|status\|policy [COMMAND]\|enable\|disable]` | Manage sandbox restrictions on filesystem and network access, show its status or effective policy, or toggle it |
 | `/sandbox ca [create\|trust\|rotate\|remove]` | Manage the sandbox's proxy certificate authority |
-| `/search [QUERY]`, `/find [QUERY]` | Search the conversation timeline; only available in experimental mode |
+| `/search [QUERY]`, `/find [QUERY]` | Search the conversation timeline |
+| `/move [branch\|task]` | Move uncommitted changes into a new Git worktree and switch to it; accepts a branch name, task description, or no argument to generate a branch name |
 | `/security-review [PROMPT]` | Run the security review agent to analyze changes for vulnerabilities |
 | `/session [info\|checkpoints [n]\|files\|plan\|rename [NAME]\|cleanup\|prune\|delete [ID]\|delete-all]`, `/sessions [info\|checkpoints [n]\|files\|plan\|rename [NAME]\|cleanup\|prune\|delete [ID]\|delete-all]` | Show session information and manage sessions |
 | `/settings [--repo\|--local] [show KEY\|KEY\|KEY VALUE]`, `/config [--repo\|--local] [show KEY\|KEY\|KEY VALUE]` | Open the settings editor, focus on or set a setting, or target repository settings |
@@ -130,7 +131,7 @@ GitHub Copilot CLI is a terminal-native AI coding agent that brings Copilot's ag
 
 ## OpenAI Codex CLI
 
-**Version:** v0.164.0
+**Version:** v0.166.0
 **Vendor:** OpenAI
 **Documentation:** [developers.openai.com/codex/cli](https://developers.openai.com/codex/cli)
 **Slash Commands Docs:** [Slash Commands Reference](https://developers.openai.com/codex/cli/slash-commands)
@@ -205,7 +206,7 @@ OpenAI Codex CLI is a lightweight, terminal-based coding agent that connects to 
 
 ## Claude Code CLI
 
-**Version:** v2.1.310
+**Version:** v2.1.316
 **Vendor:** Anthropic
 **Documentation:** [code.claude.com/docs](https://code.claude.com/docs/en/overview)
 **Commands Docs:** [Built-in Commands](https://code.claude.com/docs/en/commands)
@@ -231,7 +232,7 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 | `/batch <instruction>` | Skill command to orchestrate large-scale, parallel codebase changes |
 | `/btw [question]` | Ask a quick side question without adding to the conversation, or reopen the most recent side-question overlay when no question is provided |
 | `/branch [name]` | Create a branch of the current conversation |
-| `/claude-api [migrate\|upgrade\|managed-agents-onboard\|prompt-audit\|cost-optimize\|build-eval\|hillclimb\|preserved-thinking-migration]` | Skill command to load Claude API and Managed Agents reference material, migrate model usage, upgrade the Anthropic SDK, onboard a Managed Agent, audit prompts for older-model instructions, profile API spend and propose savings, build an eval set, iteratively improve an app against an existing eval, or migrate preserved thinking |
+| `/claude-api [migrate\|upgrade\|api-version\|managed-agents-onboard\|managed-agents-secure\|prompt-audit\|cost-optimize\|build-eval\|hillclimb\|preserved-thinking-migration]` | Skill command to load Claude API and Managed Agents reference material, migrate model usage, upgrade the Anthropic SDK, manage API versions, onboard or secure a Managed Agent, audit prompts for older-model instructions, profile API spend and propose savings, build an eval set, iteratively improve an app against an existing eval, or migrate preserved thinking |
 | `/cd <path>` | Move the current session to a new working directory |
 | `/chrome` | Configure Claude in Chrome settings |
 | `/claude-in-chrome [task]` | Carry out a browser task through Claude in Chrome when the integration is enabled |
@@ -242,16 +243,17 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 | `/context [all]` | Visualize current context usage as a colored grid |
 | `/copy [N]` | Copy the last assistant response to clipboard |
 | `/cost` | Alias for `/usage` |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [pr#\|branch\|path]` | Skill command to review the current diff or a specified PR, branch, or path for correctness bugs and cleanup opportunities |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | Skill command to review the current diff or a specified PR, branch, or path for correctness bugs and cleanup opportunities; optionally limit findings |
 | `/dataviz [request]` | Skill command with design guidance for charts, graphs, and dashboards |
 | `/debug [description]` | Skill command to enable debug logging and troubleshoot issues |
 | `/deep-research <question>` | Workflow command to fan out web searches, cross-check sources, and synthesize a cited report |
 | `/design [brief]` | Skill command to draft UI mockups, screen flows, landing pages, or posters as artboards on a single canvas |
+| `/design consent`, `/design revoke` | Grant Claude access to Claude Design, or withdraw it |
 | `/design-login` | Authorize design-system access for `/design-sync` with your claude.ai account |
 | `/design-sync [hint]` | Skill command to convert a repo's React design system and upload it to Claude Design |
 | `/desktop`, `/app` | Continue the current session in the Claude Code Desktop app |
 | `/diff` | Open an interactive diff viewer showing uncommitted changes |
-| `/doctor`, `/checkup` | Diagnose installation and configuration issues and offer fixes |
+| `/doctor [prompt-audit [path]]`, `/checkup` | Diagnose installation, settings, extension, and `CLAUDE.md` issues, or audit instructions with `prompt-audit` |
 | `/effort [level\|auto\|status\|ultracode [on\|off]]` | Set or inspect model effort, or enable or disable Ultracode |
 | `/exit`, `/quit` | Exit the CLI |
 | `/export [filename]` | Export the current conversation as plain text |
@@ -293,6 +295,7 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 | `/rate-limit-options` | Show ways to keep working after reaching a claude.ai usage limit; type the command in full because it does not appear in the command menu |
 | `/recap` | Generate a one-line summary of the current session |
 | `/release-notes` | View the full changelog |
+| `/restart` | Restart Claude Code and resume the current session, applying an installed update; alias for `/update` |
 | `/reload-plugins [--force]` | Reload all active plugins, optionally forcing MCP tool changes that invalidate the prompt cache |
 | `/reload-skills` | Re-scan skill and command directories without restarting |
 | `/remote-control`, `/rc` | Make session available for remote control from claude.ai |
@@ -342,7 +345,7 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 
 ## Gemini CLI
 
-**Version:** v0.65.0
+**Version:** v0.66.0
 **Vendor:** Google
 **Documentation:** [geminicli.com/docs](https://geminicli.com/docs/)
 **Commands Docs:** [Commands Reference](https://geminicli.com/docs/reference/commands)
@@ -360,8 +363,8 @@ Gemini CLI is an open-source AI agent by Google that brings the power of Gemini 
 | `/auth` | Open a dialog that lets you change the authentication method |
 | `/bug` | File an issue about Gemini CLI |
 | `/chat` | Alias for `/resume` with the same session browser and checkpoint subcommands |
-| `/clear` | Clear the conversation context and terminal screen, then start a new session |
-| `/commands` | Manage custom slash commands loaded from `.toml` files |
+| `/clear` | Clear the conversation context and visible terminal screen, history, and scrollback, then start a new session |
+| `/commands` | Manage custom slash commands loaded from `.toml` files, including listing and reloading definitions |
 | `/compress` | Replace the entire chat context with a summary |
 | `/copy` | Copy the last output produced by Gemini CLI to your clipboard for sharing or reuse |
 | `/directory` (or `/dir`) | Manage workspace directories for multi-directory support |
@@ -371,7 +374,7 @@ Gemini CLI is an open-source AI agent by Google that brings the power of Gemini 
 | `/help` (or `/?`) | Display help information about Gemini CLI, including available commands and usage |
 | `/hooks` | Manage hooks to intercept and customize behavior |
 | `/ide` | Manage IDE integration |
-| `/init` | Analyze the current directory and generate a tailored `GEMINI.md` context file |
+| `/init` | Analyze the current directory and generate a tailored `GEMINI.md` context file for project-specific instructions |
 | `/mcp` | Manage configured Model Context Protocol (MCP) servers |
 | `/memory` | Manage the AI's instructional context loaded from `GEMINI.md` files |
 | `/model` | Manage model configuration |
@@ -380,8 +383,8 @@ Gemini CLI is an open-source AI agent by Google that brings the power of Gemini 
 | `/policies` | Manage policies |
 | `/privacy` | Display the Privacy Notice and consent preferences |
 | `/quit` (or `/exit`) | Exit Gemini CLI |
-| `/restore` | Restore project files to their state before a tool was executed, or list available checkpoints |
-| `/resume` | Browse and resume previous conversation sessions and manage manual chat checkpoints |
+| `/restore [tool_call_id]` | Restore project files to their state before a tool was executed, or list available checkpoints |
+| `/resume` | Browse and resume previous conversation sessions, and manage manual chat checkpoints |
 | `/rewind` | Navigate backward through conversation history and potentially revert chat state or file changes |
 | `/settings` | Open the settings editor to view and modify Gemini CLI settings |
 | `/shells` (or `/bashes`) | Toggle the background shells view |
@@ -419,14 +422,14 @@ Pi is an open-source, minimal terminal coding agent harness. Its core stays smal
 | `/logout` | Remove provider authentication |
 | `/llama` | Manage models on the configured llama.cpp router |
 | `/new` | Start a new session |
-| `/resume` | Switch to another saved session |
+| `/resume` | Resume another session |
 | `/name [name]` | Set the session display name, or show the current name when omitted |
 | `/session` | Show current session information and statistics |
 | `/tree` | Navigate the session tree |
 | `/fork` | Create a new session from an earlier user message |
 | `/clone` | Duplicate the current session at its current position |
 | `/compact [instructions]` | Compact the current context, optionally with custom instructions |
-| `/import <path>` | Import and resume a JSONL session |
+| `/import <path>` | Import and resume a JSONL session, preserving its ID and working directory |
 | `/copy` | Copy the last assistant message |
 | `/export [path]` | Export the session as HTML or JSONL |
 | `/share` | Upload the session and return a viewer link |
