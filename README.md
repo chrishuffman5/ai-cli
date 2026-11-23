@@ -6,17 +6,17 @@ A quick reference guide for the five major AI coding CLI tools.
 
 | CLI | Vendor | Version | Install |
 |-----|--------|---------|---------|
-| [GitHub Copilot CLI](#github-copilot-cli) | GitHub | v1.0.107 | `npm install -g @github/copilot` |
-| [OpenAI Codex CLI](#openai-codex-cli) | OpenAI | v0.167.0 | `npm install -g @openai/codex` |
-| [Claude Code CLI](#claude-code-cli) | Anthropic | v2.1.319 | `npm install -g @anthropic-ai/claude-code` |
-| [Gemini CLI](#gemini-cli) | Google | v0.67.0 | `npm install -g @google/gemini-cli` |
-| [Pi Coding Agent](#pi-coding-agent) | Earendil | v1.5.0 | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` |
+| [GitHub Copilot CLI](#github-copilot-cli) | GitHub | v1.0.114 | `npm install -g @github/copilot` |
+| [OpenAI Codex CLI](#openai-codex-cli) | OpenAI | v0.171.0 | `npm install -g @openai/codex` |
+| [Claude Code CLI](#claude-code-cli) | Anthropic | v2.1.330 | `npm install -g @anthropic-ai/claude-code` |
+| [Gemini CLI](#gemini-cli) | Google | v0.70.0 | `npm install -g @google/gemini-cli` |
+| [Pi Coding Agent](#pi-coding-agent) | Earendil | v1.6.0 | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` |
 
 ---
 
 ## GitHub Copilot CLI
 
-**Version:** v1.0.107
+**Version:** v1.0.114
 **Vendor:** GitHub
 **Documentation:** [docs.github.com/copilot](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli)
 **Command Reference:** [CLI Command Reference](https://docs.github.com/en/copilot/reference/cli-command-reference)
@@ -29,7 +29,6 @@ GitHub Copilot CLI is a terminal-native AI coding agent that brings Copilot's ag
 
 | Command | Description |
 |---------|-------------|
-| `/` | Search live across name, branch or working directory, repository, and session ID |
 | `/add-dir PATH` | Allow file access to a directory and load its skills (`.github/`, `.agents/`, `.claude/`) and agents (`.github/`, `.claude/`) as trusted configurations; with sandboxing enabled, also grants the sandbox access to the directory for the current session |
 | `/after [DELAY PROMPT]`, `/after` | Schedule a non-recurring prompt, skill, or schedulable slash command; with no arguments, display the schedule manager; only available in experimental mode |
 | `/agent` | Browse and select from available agents |
@@ -110,6 +109,7 @@ GitHub Copilot CLI is a terminal-native AI coding agent that brings Copilot's ag
 | `/skills remove <NAME\|DIRECTORY>` | Remove a skill by name, or unregister a custom skill directory |
 | `/skills reload` | Reload skills from all directories |
 | `/statusline`, `/footer` | Configure which items appear in the status line |
+| `/streamer-mode`, `/on-air` | Toggle streamer mode to hide preview model names, quota details, prompt timestamps, and the update-available notice |
 | `/subagents`, `/agents` | Configure default and per-agent subagent models |
 | `/tasks` | View and manage tasks (subagents and shell commands) |
 | `/terminal-setup` | Configure the terminal for multiline input support (`Shift`+`Enter` and `Ctrl`+`Enter`) |
@@ -130,7 +130,7 @@ GitHub Copilot CLI is a terminal-native AI coding agent that brings Copilot's ag
 
 ## OpenAI Codex CLI
 
-**Version:** v0.167.0
+**Version:** v0.171.0
 **Vendor:** OpenAI
 **Documentation:** [developers.openai.com/codex/cli](https://developers.openai.com/codex/cli)
 **Slash Commands Docs:** [Slash Commands Reference](https://developers.openai.com/codex/cli/slash-commands)
@@ -159,7 +159,7 @@ OpenAI Codex CLI is a lightweight, terminal-based coding agent that connects to 
 | `/archive` | Archive the current session |
 | `/delete` | Permanently delete the current session |
 | `/compact` | Summarize the visible chat to free tokens |
-| `/copy` | Copy the latest completed Codex output |
+| `/copy` | Copy a response, code block, or quote |
 | `/diff` | Show the Git diff, including files Git isn't tracking yet |
 | `/exit` | Exit the CLI (same as `/quit`) |
 | `/experimental` | Toggle experimental features |
@@ -167,12 +167,12 @@ OpenAI Codex CLI is a lightweight, terminal-based coding agent that connects to 
 | `/memories` | Configure memory use and generation |
 | `/skills` | Browse and use skills |
 | `/import` | Import Claude Code or Cursor setup, projects, and chats |
-| `/feedback` | Send logs to the Codex maintainers |
+| `/feedback` | Send feedback or save a diagnostic ZIP |
 | `/init` | Generate an `AGENTS.md` scaffold in the current directory |
 | `/logout` | Sign out of Codex |
-| `/mcp` | List configured Model Context Protocol (MCP) tools |
+| `/mcp` | List configured Model Context Protocol (MCP) tools; add `verbose` for server details |
 | `/mention` | Attach a file to the chat |
-| `/model` | Choose the active model (and reasoning effort, when available) |
+| `/model` | Choose the active model and reasoning effort, when available |
 | `/presets` | Save and run prompts or slash commands |
 | `/daybreak` | Toggle Daybreak when your account and model are eligible |
 | `/voice` | Start or stop a voice conversation when available |
@@ -209,7 +209,7 @@ OpenAI Codex CLI is a lightweight, terminal-based coding agent that connects to 
 
 ## Claude Code CLI
 
-**Version:** v2.1.319
+**Version:** v2.1.330
 **Vendor:** Anthropic
 **Documentation:** [code.claude.com/docs](https://code.claude.com/docs/en/overview)
 **Commands Docs:** [Built-in Commands](https://code.claude.com/docs/en/commands)
@@ -330,7 +330,7 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 | `/teleport`, `/tp` | Pull a Claude Code on the web session into your local terminal |
 | `/terminal-setup` | Configure terminal keybindings |
 | `/theme` | Change the color theme |
-| `/tui [default\|fullscreen]` | Set the terminal UI renderer and relaunch with the current conversation |
+| `/tui [classic\|fullscreen]` | Set the terminal UI renderer and relaunch with the current conversation |
 | `/ultraplan <prompt>` | Removed; use plan mode instead |
 | `/ultrareview [PR or branch]` | Run a deep multi-agent code review in a cloud sandbox; `/code-review ultra` is the preferred invocation |
 | `/update-config [request]` | Skill command to describe a settings change for Claude to apply to the matching `settings.json` file |
@@ -348,7 +348,7 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 
 ## Gemini CLI
 
-**Version:** v0.67.0
+**Version:** v0.70.0
 **Vendor:** Google
 **Documentation:** [geminicli.com/docs](https://geminicli.com/docs/)
 **Commands Docs:** [Commands Reference](https://geminicli.com/docs/reference/commands)
@@ -404,7 +404,7 @@ Gemini CLI is an open-source AI agent by Google that brings the power of Gemini 
 
 ## Pi Coding Agent
 
-**Version:** v1.5.0
+**Version:** v1.6.0
 **Vendor:** Earendil
 **Documentation:** [pi.dev/docs](https://pi.dev/docs/latest)
 **Commands Docs:** [Slash Commands](https://pi.dev/docs/latest/slash-commands)
