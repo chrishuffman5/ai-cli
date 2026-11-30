@@ -6,17 +6,17 @@ A quick reference guide for the five major AI coding CLI tools.
 
 | CLI | Vendor | Version | Install |
 |-----|--------|---------|---------|
-| [GitHub Copilot CLI](#github-copilot-cli) | GitHub | v1.0.114 | `npm install -g @github/copilot` |
-| [OpenAI Codex CLI](#openai-codex-cli) | OpenAI | v0.171.0 | `npm install -g @openai/codex` |
-| [Claude Code CLI](#claude-code-cli) | Anthropic | v2.1.330 | `npm install -g @anthropic-ai/claude-code` |
-| [Gemini CLI](#gemini-cli) | Google | v0.70.0 | `npm install -g @google/gemini-cli` |
-| [Pi Coding Agent](#pi-coding-agent) | Earendil | v1.6.0 | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` |
+| [GitHub Copilot CLI](#github-copilot-cli) | GitHub | v1.0.117 | `npm install -g @github/copilot` |
+| [OpenAI Codex CLI](#openai-codex-cli) | OpenAI | v0.172.0 | `npm install -g @openai/codex` |
+| [Claude Code CLI](#claude-code-cli) | Anthropic | v2.1.332 | `npm install -g @anthropic-ai/claude-code` |
+| [Gemini CLI](#gemini-cli) | Google | v0.71.1 | `npm install -g @google/gemini-cli` |
+| [Pi Coding Agent](#pi-coding-agent) | Earendil | v1.7.0 | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` |
 
 ---
 
 ## GitHub Copilot CLI
 
-**Version:** v1.0.114
+**Version:** v1.0.117
 **Vendor:** GitHub
 **Documentation:** [docs.github.com/copilot](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli)
 **Command Reference:** [CLI Command Reference](https://docs.github.com/en/copilot/reference/cli-command-reference)
@@ -59,7 +59,7 @@ GitHub Copilot CLI is a terminal-native AI coding agent that brings Copilot's ag
 | `/fork [NAME]`, `/branch [NAME]` | Fork the current session into a new session, optionally with a name; only available in experimental mode |
 | `/help` | Show help for interactive commands |
 | `/ide` | Connect to an IDE workspace |
-| `/init` | Initialize Copilot custom instructions and agentic features for a repository |
+| `/init [suppress\|INSTRUCTIONS]` | Initialize Copilot custom instructions and agentic features for a repository; text after the command guides what is written, and `suppress` hides the startup reminder for the repository |
 | `/instructions` | View and toggle custom instruction files |
 | `/keep-alive [on\|off\|busy\|DURATION]`, `/caffeinate [on\|off\|busy\|DURATION]` | Prevent the machine from sleeping while the CLI is active, the agent is busy, or for a duration |
 | `/limits` | Open the interactive response limits dialog |
@@ -130,7 +130,7 @@ GitHub Copilot CLI is a terminal-native AI coding agent that brings Copilot's ag
 
 ## OpenAI Codex CLI
 
-**Version:** v0.171.0
+**Version:** v0.172.0
 **Vendor:** OpenAI
 **Documentation:** [developers.openai.com/codex/cli](https://developers.openai.com/codex/cli)
 **Slash Commands Docs:** [Slash Commands Reference](https://developers.openai.com/codex/cli/slash-commands)
@@ -209,7 +209,7 @@ OpenAI Codex CLI is a lightweight, terminal-based coding agent that connects to 
 
 ## Claude Code CLI
 
-**Version:** v2.1.330
+**Version:** v2.1.332
 **Vendor:** Anthropic
 **Documentation:** [code.claude.com/docs](https://code.claude.com/docs/en/overview)
 **Commands Docs:** [Built-in Commands](https://code.claude.com/docs/en/commands)
@@ -235,7 +235,8 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 | `/batch <instruction>` | Skill command to orchestrate large-scale, parallel codebase changes |
 | `/btw [question]` | Ask a quick side question without adding to the conversation, or reopen the most recent side-question overlay when no question is provided |
 | `/branch [name]` | Create a branch of the current conversation |
-| `/claude-api [migrate\|upgrade\|api-version\|managed-agents-onboard\|managed-agents-secure\|prompt-audit\|cost-optimize\|build-eval\|hillclimb\|preserved-thinking-migration]` | Skill command to load Claude API and Managed Agents reference material, migrate model usage, upgrade the Anthropic SDK, manage API versions, onboard or secure a Managed Agent, audit prompts for older-model instructions, profile API spend and propose savings, build an eval set, iteratively improve an app against an existing eval, or migrate preserved thinking |
+| `/claude-api [migrate\|upgrade\|api-version\|managed-agents-onboard\|managed-agents-secure\|prompt-audit\|cost-optimize\|latency-optimize\|build-eval\|hillclimb\|preserved-thinking-migration]` | Skill command to load Claude API and Managed Agents reference material, migrate model usage, upgrade the Anthropic SDK, manage API versions, onboard or secure a Managed Agent, audit prompts for older-model instructions, profile API spend, propose latency optimizations, build an eval set, iteratively improve an app against an existing eval, or migrate preserved thinking |
+| `/claude-approvals [what to change or explain]` | Skill command to edit, explain, or tune a Claude Approvals policy file or classifier; requires Claude Code v2.1.331 or later and feature-flag fetching |
 | `/cd <path>` | Move the current session to a new working directory |
 | `/chrome` | Configure Claude in Chrome settings |
 | `/claude-in-chrome [task]` | Carry out a browser task through Claude in Chrome when the integration is enabled |
@@ -316,12 +317,15 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 | `/skill-doctor` | Show what each skill costs in context and how often it gets used |
 | `/setup-bedrock` | Configure Amazon Bedrock authentication and model settings |
 | `/setup-vertex` | Configure Google Vertex AI authentication and model settings |
+| `/ship [level] [pr] [+bot]` | Skill command to commit and push work, open a GitHub pull request when needed, review the change, and watch the pull request for feedback and failing checks; `/ship stop` ends the watch |
+| `/ship:review` | Alias for `/code-review` |
 | `/simplify [target]` | Skill command to review changed code for cleanup opportunities and apply fixes |
 | `/skills` | List available skills |
 | `/slides [brief]` | Skill command to create a presentation as a Claude Slides artifact; requires v2.1.265 or later |
 | `/stats` | Alias for `/usage`, opening on the Stats tab |
 | `/status` | Show version, model, account, and connectivity |
 | `/statusline` | Configure Claude Code's status line |
+| `/steward [pr] [+bot]` | Skill command to watch an open GitHub pull request and push fixes for review feedback and failing checks without running the review first; `/steward stop` ends the watch |
 | `/stickers` | Order Claude Code stickers |
 | `/stop` | Stop the current background session while preserving its transcript and worktree |
 | `/subtask <task>` | Spawn a forked background subagent that inherits the full conversation and reports its result back to the current session |
@@ -341,6 +345,7 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 | `/verify` | Skill command to confirm a code change works by building, running, and observing the app |
 | `/voice [hold\|tap\|off]` | Toggle voice dictation or enable a specific mode |
 | `/web-setup` | Connect your GitHub account to Claude Code on the web |
+| `/whiteboard [brief]` | Skill command to create a whiteboard from a brief as a Claude Whiteboards artifact; requires Claude Code v2.1.323 or later and an available Whiteboards template |
 | `/workflow-authoring` | Skill command to load reference material for writing and editing dynamic workflow scripts |
 | `/workflows` | Open the workflow progress view to watch, pause, resume, or save workflows |
 
@@ -348,7 +353,7 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 
 ## Gemini CLI
 
-**Version:** v0.70.0
+**Version:** v0.71.1
 **Vendor:** Google
 **Documentation:** [geminicli.com/docs](https://geminicli.com/docs/)
 **Commands Docs:** [Commands Reference](https://geminicli.com/docs/reference/commands)
@@ -404,7 +409,7 @@ Gemini CLI is an open-source AI agent by Google that brings the power of Gemini 
 
 ## Pi Coding Agent
 
-**Version:** v1.6.0
+**Version:** v1.7.0
 **Vendor:** Earendil
 **Documentation:** [pi.dev/docs](https://pi.dev/docs/latest)
 **Commands Docs:** [Slash Commands](https://pi.dev/docs/latest/slash-commands)
