@@ -9,7 +9,7 @@ A quick reference guide for the five major AI coding CLI tools.
 | [GitHub Copilot CLI](#github-copilot-cli) | GitHub | v1.0.117 | `npm install -g @github/copilot` |
 | [OpenAI Codex CLI](#openai-codex-cli) | OpenAI | v0.172.0 | `npm install -g @openai/codex` |
 | [Claude Code CLI](#claude-code-cli) | Anthropic | v2.1.332 | `npm install -g @anthropic-ai/claude-code` |
-| [Gemini CLI](#gemini-cli) | Google | v0.71.1 | `npm install -g @google/gemini-cli` |
+| [Antigravity CLI](#antigravity-cli) | Google | v1.5.24 | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` |
 | [Pi Coding Agent](#pi-coding-agent) | Earendil | v1.7.0 | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` |
 
 ---
@@ -351,59 +351,138 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 
 ---
 
-## Gemini CLI
+## Antigravity CLI
 
-**Version:** v0.71.1
+**Version:** v1.5.24
 **Vendor:** Google
-**Documentation:** [geminicli.com/docs](https://geminicli.com/docs/)
-**Commands Docs:** [Commands Reference](https://geminicli.com/docs/reference/commands)
-**Install:** `npm install -g @google/gemini-cli`
-**Requires:** Google account (free tier: 60 req/min, 1,000 req/day) or Gemini API key
+**Documentation:** [antigravity.google/docs](https://antigravity.google/docs/getting-started/)
+**Commands Docs:** [CLI Commands Reference](https://antigravity.google/docs/cli/reference)
+**Install:** `curl -fsSL https://antigravity.google/cli/install.sh | bash` (macOS/Linux) or `irm https://antigravity.google/cli/install.ps1 | iex` (Windows PowerShell)
+**Requires:** Google account (free tier with a weekly quota; Google AI Pro/Ultra for higher limits), Gemini Enterprise / Google Cloud account, or Gemini API key
 
-Gemini CLI is an open-source AI agent by Google that brings the power of Gemini models directly into the terminal. It features a 1M token context window, built-in tools for file operations, shell command execution, Google Search grounding, and web fetching. It supports MCP for custom integrations, hooks, agent skills, and session management with conversation checkpoints.
+Google Antigravity CLI (`agy`) is the terminal surface for Antigravity agents and Google's successor to Gemini CLI. It is a native Go binary (no Node.js required) that shares the Antigravity 2.0 agent harness, edits files and runs commands with approval, and runs as an interactive TUI or headless (`-p`) for scripts and CI. It supports Skills, Rules (`GEMINI.md` / `AGENTS.md`), MCP servers, hooks, background subagents, plugins, the Agent Client Protocol, and `default`, `plan`, `accept-edits`, and `auto` execution modes. Gemini CLI extensions can be migrated with `agy plugin import gemini`.
 
 ### Slash Commands
 
 | Command | Description |
 |---------|-------------|
-| `/about` | Show version info; share it when filing issues |
-| `/agents` | Manage local and remote subagents |
-| `/auth` | Open a dialog that lets you change the authentication method |
-| `/bug` | File an issue about Gemini CLI; text after `/bug` becomes the issue headline |
-| `/chat` | Alias for `/resume`, with the same session browser and checkpoint subcommands |
-| `/clear` | Clear the conversation context and visible terminal screen, history, and scrollback, then start a new session |
-| `/commands` | Manage custom slash commands loaded from `.toml` files, including listing and reloading definitions |
-| `/compress` | Replace the entire chat context with a summary |
-| `/copy` | Copy the last output produced by Gemini CLI to your clipboard |
-| `/directory` (or `/dir`) | Manage workspace directories for multi-directory support |
-| `/docs` | Open Gemini CLI documentation in your browser |
-| `/editor` | Open a dialog for selecting supported editors |
-| `/extensions` | Manage extensions |
-| `/help` (or `/?`) | Display help information about Gemini CLI, including available commands |
-| `/hooks` | Manage hooks to intercept and customize behavior |
-| `/ide` | Manage IDE integration |
-| `/init` | Analyze the current directory and generate a tailored `GEMINI.md` context file for project-specific instructions |
-| `/mcp` | Manage configured Model Context Protocol (MCP) servers |
-| `/memory` | Manage the AI's instructional context loaded from `GEMINI.md` files |
-| `/model` | Manage model configuration |
-| `/permissions` | Manage folder trust settings and other permissions |
-| `/plan` | Switch to Plan Mode and view the current plan if one has been generated |
-| `/policies` | Manage policies |
-| `/privacy` | Display the Privacy Notice and consent preferences |
-| `/quit` (or `/exit`) | Exit Gemini CLI |
-| `/restore [tool_call_id]` | Restore project files to their state before a tool was executed, or list available checkpoints |
-| `/resume` | Browse and resume previous conversation sessions, and manage manual chat checkpoints |
-| `/rewind` | Navigate backward through conversation history and potentially revert chat state or file changes |
-| `/settings` | Open the settings editor to view and modify Gemini CLI settings |
-| `/shells` (or `/bashes`) | Toggle the background shells view |
-| `/setup-github` | Set up GitHub Actions to triage issues and review PRs with Gemini |
-| `/skills` | Manage Agent Skills for specialized workflows |
-| `/stats` | Display detailed statistics for the current Gemini CLI session |
-| `/terminal-setup` | Configure terminal keybindings for multiline input |
-| `/theme` | Open a dialog that lets you change the visual theme |
-| `/tools` | Display a list of tools that are currently available |
-| `/upgrade` | Open the Gemini Code Assist upgrade page |
-| `/vim` | Toggle vim mode on or off |
+| `/add-dir <path>` | Add a directory path to the active workspace |
+| `/agents` | Open the Agent Manager panel to switch custom agents and monitor background subagents |
+| `/agy-customizations [request]` | Load the customization reference so the agent can create, fix, or explain rules, skills, plugins, hooks, and MCP servers |
+| `/antigravity-guide [question]` | Ask how to use or configure Antigravity and get an answer from the official documentation |
+| `/artifact` | Open the Artifact Review panel |
+| `/boost <task>` | Run on-demand multi-agent deep reasoning loops (paid plans) |
+| `/browser <task>` | Delegate web browsing, UI verification, and in-browser debugging to the browser subagent |
+| `/btw <query>` | Ask a side question in the background without interrupting the main conversation |
+| `/changelog` | Open the interactive release notes viewer or print CLI changes in headless mode |
+| `/clear`, `/new` | Clear the terminal and reset active conversation contexts |
+| `/codesearch <query>`, `/cs`, `/search` | Open the interactive Code Search panel to search code across the workspace |
+| `/compact [message]` | Summarize the conversation so far into a compaction checkpoint to free up context, and optionally continue with the message |
+| `/config`, `/settings` | Open the interactive Settings Editor overlay |
+| `/context` | Open the context usage visualization panel |
+| `/copy [n\|btw]` | Copy the last agent response, the n-th most recent response, or the latest `/btw` answer |
+| `/credits` | View remaining AI credits and purchase links |
+| `/diff` | Open the interactive diff viewer to view changes, turns, and commits |
+| `/effort [level]` | Set or inspect the active model's reasoning effort level (`low` through `max`, depending on the model) |
+| `/exit`, `/quit` | Close the TUI session and restore your host shell |
+| `/feedback` | Open the feedback submission panel |
+| `/fork [project_id]`, `/branch` | Clone the current conversation thread into a new parallel session, optionally in another configured project |
+| `/goal <objective>` | Run autonomously until the goal is verified complete, without intermediate pauses |
+| `/grill-me [task]` | Have the agent interview you one question at a time, with a recommended answer for each, before it starts work |
+| `/help` | Open the help panel showing commands and shortcuts |
+| `/hooks` | Browse active pre-flight/post-format script hooks |
+| `/keybindings` | Open the interactive Keyboard Shortcut Editor |
+| `/learn [instruction]` | Capture session corrections as persistent rules or skills through a reviewable proposal |
+| `/logout` | Disconnect your profile and purge authentication tokens from the secure keyring |
+| `/mcp` | Open the Model Context Protocol (MCP) server manager |
+| `/model [model prompt]` | Choose your preferred reasoning model (persists across sessions); `/model <model> <prompt>` runs a single prompt on another model without changing the default |
+| `/open <path>` | Force the path to open inside your default system editor |
+| `/permissions` | Open the interactive tool permissions manager panel |
+| `/plan [task]` | Explore the codebase, clarify requirements, and draft a reviewable Implementation Plan |
+| `/plugin [install\|uninstall\|enable\|disable\|list]`, `/plugins` | Open the interactive Plugins Manager or run inline plugin commands |
+| `/projects` | List, create, rename, edit, and switch projects |
+| `/record` | Dictate a prompt by voice; same as `/voice dictate` |
+| `/rename <name>` | Rename the current session thread |
+| `/remote-control [on\|off]` | Toggle Remote Control for the active terminal session |
+| `/resume [conversation-id]`, `/switch`, `/conversation` | Open the conversation picker overlay to select and load previous threads, or resume directly by ID or unique prefix |
+| `/rewind`, `/undo` | Roll back your conversation history to a previous message |
+| `/run-workflow <task>` | Write and run a script that orchestrates many agents in parallel and sequential phases |
+| `/schedule <when> <task>` | Set a one-shot timer or recurring cron schedule that wakes the agent with an instruction |
+| `/skills [reload]` | Browse loaded local and global Agent Skills, or reload skills from disk |
+| `/statusline [on\|off\|<command>\|delete]` | Open the Status Bar customization overlay, toggle the status bar, set a custom renderer script, or reset it |
+| `/tasks` | Open the Task Manager panel to monitor background shell execution logs |
+| `/swarm <task>` | Run a swarm of named workers and a verifier that coordinate on a shared message board (preview) |
+| `/swarm board` | Open the live swarm board full screen |
+| `/teamwork <task>` | Launch collaborative multi-agent teams for long-horizon projects (paid plans) |
+| `/theme [scheme]` | Open the Color Scheme picker with live preview, or switch immediately to a scheme |
+| `/thinking [on\|off]` | Stream the model's full thinking live in the transcript |
+| `/title [on\|off]` | Toggle or set terminal window title updates |
+| `/usage`, `/quota` | Display model quota usage |
+| `/voice [live\|dictate]` | Talk with the agent by voice (`/voice live`) or dictate a prompt (`/voice dictate`) |
+
+Every defined skill, including plugin skills, also becomes a `/<skill-name>` command. `@path` attaches a file or directory, `@<subagent-name>` messages a subagent, and `!` at the start of a prompt runs a terminal command.
+
+### CLI Subcommands
+
+Run from the shell as `agy <subcommand>` without starting the TUI.
+
+| Command | Description |
+|---------|-------------|
+| `agy` | Start the interactive TUI in the current directory |
+| `agy acp [flags]` | Start the Agent Client Protocol (ACP) stdio server |
+| `agy acp --login` | Sign in with Google in the terminal by pasting a code, then exit; works over SSH |
+| `agy agents` (alias `agent`) | List available custom agents |
+| `agy changelog` | Show changelog and release notes |
+| `agy conversations list [--sort size\|age] [--limit N]` | Inspect saved conversations, their on-disk footprint, and whether any are open in another session |
+| `agy conversations clean [--older-than DURATION] [--keep-recent N] [--min-size SIZE] [--dry-run] [--yes] [ID...]` | Delete saved conversations by age, recency, disk size, or explicit conversation ID |
+| `agy conversations compact [--dry-run] [--undo] [--delete-backups] [--yes] [ID...]` | Shrink large idle conversation databases on disk without deleting history; originals are kept as restorable backups |
+| `agy help` | Show help for subcommands |
+| `agy install` | Configure environment paths and shell settings |
+| `agy mcp add [-t stdio\|http] [-e KEY=value] [-H "Key: Value"] <name> <commandOrUrl> [args...]` | Add or update an MCP server in `~/.gemini/config/mcp_config.json` |
+| `agy mcp remove <name>` | Remove a configured MCP server |
+| `agy mcp list` | List all configured MCP servers with their transport type, status, and command or URL |
+| `agy mcp enable <name>` | Enable a disabled MCP server |
+| `agy mcp disable <name>` | Disable an MCP server (including plugin-provided servers) without deleting its entry |
+| `agy mic-serve [--addr 127.0.0.1:PORT]` | Serve this machine's microphone to an Antigravity CLI session on another host (default `127.0.0.1:4713`) |
+| `agy models` | List available models |
+| `agy plugin install <name[@marketplace]\|github-url\|path>` (alias `plugins`) | Install a plugin from the Marketplace, a GitHub repository, or a local directory |
+| `agy plugin import [gemini\|claude\|DIR]` | Migrate existing extensions from `~/.gemini/extensions/`, `~/.claude/plugins/`, or a specific directory |
+| `agy plugin list [--json]` | View all installed plugins, their enabled or disabled state, version, source, and component counts |
+| `agy plugin enable <name>` | Enable a plugin |
+| `agy plugin disable <name>` | Disable a plugin |
+| `agy plugin uninstall <name>` | Uninstall a plugin |
+| `agy plugin validate [--strict] [--json] <dir>` | Validate a plugin directory with the same loader Antigravity uses |
+| `agy remote-control start [--name NAME]` | Register and start the Remote Control background daemon |
+| `agy remote-control status` | Show the daemon's status and instance name |
+| `agy remote-control stop` | Stop the daemon and unregister it |
+| `agy update` | Update Antigravity CLI to the latest version |
+
+### Command-Line Flags
+
+| Flag | Description |
+|------|-------------|
+| `-p`, `--print`, `--prompt <prompt>` | Run a single prompt non-interactively in headless mode and print the response |
+| `-i`, `--prompt-interactive <prompt>` | Run an initial prompt interactively and continue the session |
+| `-c`, `--continue` | Continue the most recent conversation |
+| `--conversation <id>`, `-r`, `--resume <id>` | Resume a previous conversation by ID |
+| `--mode <accept-edits\|auto\|plan>` | Set the agent execution mode for this session; `auto` requires the terminal sandbox |
+| `--model <model>` | Select the model for the current CLI session (see `agy models`) |
+| `--effort <low\|medium\|high\|xhigh\|max>` | Set the reasoning effort for the current CLI session, depending on the model |
+| `--agent <name>` | Select the agent for the current CLI session (see `agy agents`) |
+| `--add-dir <path>` | Add a directory to the workspace (repeatable) |
+| `--output-format <text\|json\|stream-json>` | Output format for print mode (default `text`) |
+| `--input-format <text\|stream-json>` | Input format for print mode; `stream-json` reads newline-delimited JSON prompts on stdin |
+| `--json-schema <schema\|path>` | JSON schema string or path to a schema file to enforce structured output in print mode |
+| `--print-timeout <duration>` | Optional time limit for print mode (`0` waits until the turn completes) |
+| `--disable-slash-commands` | Disable slash command and skill expansion in print mode |
+| `--sandbox` | Run in a terminal sandbox with OS containment restrictions enabled |
+| `--dangerously-skip-permissions` | Auto-approve all tool permission requests without prompting |
+| `--remote-control` | Create a Remote Control connection for the CLI session on startup |
+| `--remote-agent` | Run the session's conversations on Remote Agents |
+| `--project <id\|name>` | Project ID or project name for the current CLI session |
+| `--new-project` | Create a new project for this session |
+| `--log-file <path>` | Override the CLI log file path |
+| `--version` | Print the installed version |
 
 ---
 
@@ -460,5 +539,5 @@ All content sourced exclusively from official vendor documentation:
 - **GitHub:** [docs.github.com/copilot](https://docs.github.com/en/copilot/reference/cli-command-reference)
 - **OpenAI:** [developers.openai.com/codex](https://developers.openai.com/codex/cli/slash-commands)
 - **Anthropic:** [code.claude.com/docs](https://code.claude.com/docs/en/commands)
-- **Google:** [geminicli.com/docs](https://geminicli.com/docs/reference/commands)
+- **Google:** [antigravity.google/docs](https://antigravity.google/docs/cli/reference)
 - **Earendil:** [pi.dev/docs](https://pi.dev/docs/latest/slash-commands)

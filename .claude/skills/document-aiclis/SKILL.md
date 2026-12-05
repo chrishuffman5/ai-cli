@@ -2,7 +2,7 @@
 name: document-aiclis
 description: >
   Update the AI CLI Quick Reference README.md with the latest versions and slash commands
-  for GitHub Copilot CLI, OpenAI Codex CLI, Claude Code CLI, Gemini CLI, and Pi Coding Agent.
+  for GitHub Copilot CLI, OpenAI Codex CLI, Claude Code CLI, Google Antigravity CLI, and Pi Coding Agent.
   Use this skill whenever the user asks to update, refresh, or check the AI CLI documentation,
   or mentions checking for new versions or commands of any of these 5 CLIs.
   Also trigger when the user mentions "document-aiclis", "update readme", "check CLI versions",
@@ -12,8 +12,8 @@ description: >
 # Document AI CLIs Skill
 
 This skill keeps the AI CLI Quick Reference (`README.md`) up to date by checking official vendor
-documentation and the npm registry for the latest versions and slash commands of all 5 supported
-AI coding CLIs.
+documentation and the version sources below (the npm registry, or GitHub releases for Antigravity
+CLI) for the latest versions and slash commands of all 5 supported AI coding CLIs.
 
 ## When to Run
 
@@ -23,7 +23,7 @@ AI coding CLIs.
 
 ## The 5 CLIs and Their Vendor Sources
 
-Each CLI has two types of information to check: **version** (from npm) and **slash commands** (from vendor docs).
+Each CLI has two types of information to check: **version** (from npm, or GitHub releases for Antigravity CLI) and **slash commands** (from vendor docs).
 
 ### 1. GitHub Copilot CLI (`@github/copilot`)
 
@@ -49,13 +49,21 @@ Each CLI has two types of information to check: **version** (from npm) and **sla
 | Slash commands | `https://code.claude.com/docs/en/commands` |
 | General docs | `https://code.claude.com/docs/en/overview` |
 
-### 4. Gemini CLI (`@google/gemini-cli`)
+### 4. Google Antigravity CLI (`agy`)
 
 | What | Where to Check |
 |------|---------------|
-| Latest version | `https://registry.npmjs.org/@google/gemini-cli/latest` (read the `version` field) |
-| Slash commands | `https://geminicli.com/docs/reference/commands` |
-| General docs | `https://geminicli.com/docs/` |
+| Latest version | `https://api.github.com/repos/google-antigravity/antigravity-cli/releases/latest` (read the `tag_name` field) |
+| Slash commands | `https://antigravity.google/docs/cli/reference.md` (sections "Core slash commands", "Command-line subcommands", "Command-line flags") |
+| General docs | `https://antigravity.google/docs/getting-started/` |
+
+Note: Antigravity CLI replaced Gemini CLI in this reference. It is a native binary installed by
+script, not an npm package — there is no official npm package, so never use the npm registry for
+it (unscoped `antigravity-cli` and `agy` on npm are not Google's). Release tags have no `v`
+prefix. Appending `.md` to any antigravity.google docs URL returns raw markdown (index:
+`https://antigravity.google/llms.txt`). The README also documents this CLI's shell subcommands and
+flags, so keep those two tables current from the same reference page. If the GitHub API is rate-limited, read the first `## x.y.z` heading of
+`https://raw.githubusercontent.com/google-antigravity/antigravity-cli/main/CHANGELOG.md` instead.
 
 ### 5. Pi Coding Agent (`@earendil-works/pi-coding-agent`)
 
@@ -77,13 +85,15 @@ Follow these steps in order:
 
 Read `README.md` in the project root to see what versions and commands are currently documented.
 
-### Step 2: Fetch latest versions from npm
+### Step 2: Fetch latest versions
 
-For each CLI, fetch the latest version from the npm registry. Use the JSON endpoint:
+For each npm-published CLI, fetch the latest version from the npm registry. Use the JSON endpoint:
 ```
 https://registry.npmjs.org/<package>/latest
 ```
 The `version` field in the response has the current stable version.
+
+For Antigravity CLI, use the GitHub releases endpoint listed in its section and read `tag_name`.
 
 ### Step 3: Fetch latest slash commands from vendor docs
 
@@ -110,13 +120,14 @@ If nothing changed, report that all documentation is current.
 
 ## Important Guidelines
 
-- **Vendor docs only**: Never use third-party sources. The npm registry and the vendor documentation
-  URLs listed above are the only authoritative sources.
+- **Vendor docs only**: Never use third-party sources. The version sources (npm registry, Google's
+  Antigravity CLI GitHub releases) and the vendor documentation URLs listed above are the only
+  authoritative sources.
 - **Preserve structure**: The README has a specific format with an index table, 5 sections with
   anchor links, and a documentation sources footer. Keep this structure intact.
 - **Be conservative**: If a vendor doc page is unreachable or returns unexpected content, do not
   remove existing data. Report the issue and skip that CLI's update.
-- **Version format**: Use `v` prefix for display (e.g., `v1.0.11`) even if npm returns without it.
+- **Version format**: Use `v` prefix for display (e.g., `v1.0.11`) even if the source returns without it.
 
 ## Automation
 

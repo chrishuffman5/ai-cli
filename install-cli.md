@@ -38,8 +38,13 @@ npm i -g @openai/codex@latest
  ```powershell
 npm install -g @anthropic-ai/claude-code@latest
   ```
-# Gemini CLI
+# Antigravity CLI
+Native binary (no Node.js required); the command is `agy`.
  ```powershell
- npm install -g @google/gemini-cli 
+irm https://antigravity.google/cli/install.ps1 | iex
+  ```
+macOS / Linux:
+ ```bash
+curl -fsSL https://antigravity.google/cli/install.sh | bash
   ```
 
