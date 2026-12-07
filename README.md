@@ -6,17 +6,17 @@ A quick reference guide for the five major AI coding CLI tools.
 
 | CLI | Vendor | Version | Install |
 |-----|--------|---------|---------|
-| [GitHub Copilot CLI](#github-copilot-cli) | GitHub | v1.0.117 | `npm install -g @github/copilot` |
-| [OpenAI Codex CLI](#openai-codex-cli) | OpenAI | v0.172.0 | `npm install -g @openai/codex` |
-| [Claude Code CLI](#claude-code-cli) | Anthropic | v2.1.332 | `npm install -g @anthropic-ai/claude-code` |
-| [Antigravity CLI](#antigravity-cli) | Google | v1.5.24 | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` |
-| [Pi Coding Agent](#pi-coding-agent) | Earendil | v1.7.0 | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` |
+| [GitHub Copilot CLI](#github-copilot-cli) | GitHub | v1.0.121 | `npm install -g @github/copilot` |
+| [OpenAI Codex CLI](#openai-codex-cli) | OpenAI | v0.174.0 | `npm install -g @openai/codex` |
+| [Claude Code CLI](#claude-code-cli) | Anthropic | v2.1.337 | `npm install -g @anthropic-ai/claude-code` |
+| [Antigravity CLI](#antigravity-cli) | Google | v1.5.25 | `curl -fsSL https://antigravity.google/cli/install.sh \| bash` |
+| [Pi Coding Agent](#pi-coding-agent) | Earendil | v1.8.0 | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent` |
 
 ---
 
 ## GitHub Copilot CLI
 
-**Version:** v1.0.117
+**Version:** v1.0.121
 **Vendor:** GitHub
 **Documentation:** [docs.github.com/copilot](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli)
 **Command Reference:** [CLI Command Reference](https://docs.github.com/en/copilot/reference/cli-command-reference)
@@ -100,7 +100,8 @@ GitHub Copilot CLI is a terminal-native AI coding agent that brings Copilot's ag
 | `/move [branch\|task]` | Move uncommitted changes into a new Git worktree and switch to it; accepts a branch name, task description, or no argument to generate a branch name |
 | `/security-review [PROMPT]` | Run a focused security review of active local code changes and return prioritized vulnerability findings with remediation suggestions |
 | `/session [info\|checkpoints [n]\|files\|plan\|rename [NAME]\|cleanup\|prune\|delete [ID]\|delete-all]`, `/sessions [info\|checkpoints [n]\|files\|plan\|rename [NAME]\|cleanup\|prune\|delete [ID]\|delete-all]` | Show session information and manage sessions |
-| `/settings [--repo\|--local] [show KEY\|KEY\|KEY VALUE]`, `/config [--repo\|--local] [show KEY\|KEY\|KEY VALUE]` | Open the settings editor, focus on or set a setting, or target repository settings |
+| `/settings [KEY\|KEY VALUE\|show KEY\|unset KEY]` | Open the settings dashboard or set, show, or remove a setting; use `--repo` or `--local` for repository-scoped settings |
+| `/config [NAME]` | Open the settings dashboard or focus on a configuration area |
 | `/share [link\|off\|file\|html\|gist\|research] [...]`, `/export [...]` | Share the session by GitHub link, Markdown or HTML file, gist, or research report |
 | `/skills` | Open the plugins dashboard on the Skills tab |
 | `/skills list` | List all available skills |
@@ -130,7 +131,7 @@ GitHub Copilot CLI is a terminal-native AI coding agent that brings Copilot's ag
 
 ## OpenAI Codex CLI
 
-**Version:** v0.172.0
+**Version:** v0.174.0
 **Vendor:** OpenAI
 **Documentation:** [developers.openai.com/codex/cli](https://developers.openai.com/codex/cli)
 **Slash Commands Docs:** [Slash Commands Reference](https://developers.openai.com/codex/cli/slash-commands)
@@ -209,7 +210,7 @@ OpenAI Codex CLI is a lightweight, terminal-based coding agent that connects to 
 
 ## Claude Code CLI
 
-**Version:** v2.1.332
+**Version:** v2.1.337
 **Vendor:** Anthropic
 **Documentation:** [code.claude.com/docs](https://code.claude.com/docs/en/overview)
 **Commands Docs:** [Built-in Commands](https://code.claude.com/docs/en/commands)
@@ -235,7 +236,7 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 | `/batch <instruction>` | Skill command to orchestrate large-scale, parallel codebase changes |
 | `/btw [question]` | Ask a quick side question without adding to the conversation, or reopen the most recent side-question overlay when no question is provided |
 | `/branch [name]` | Create a branch of the current conversation |
-| `/claude-api [migrate\|upgrade\|api-version\|managed-agents-onboard\|managed-agents-secure\|prompt-audit\|cost-optimize\|latency-optimize\|build-eval\|hillclimb\|preserved-thinking-migration]` | Skill command to load Claude API and Managed Agents reference material, migrate model usage, upgrade the Anthropic SDK, manage API versions, onboard or secure a Managed Agent, audit prompts for older-model instructions, profile API spend, propose latency optimizations, build an eval set, iteratively improve an app against an existing eval, or migrate preserved thinking |
+| `/claude-api [migrate\|upgrade\|api-version\|managed-agents-onboard\|managed-agents-secure\|prompt-audit\|harness-audit\|cost-optimize\|latency-optimize\|build-eval\|hillclimb\|preserved-thinking-migration]` | Skill command to load Claude API and Managed Agents reference material, migrate model usage, upgrade the Anthropic SDK, manage API versions, onboard or secure a Managed Agent, audit prompts and harnesses, profile API spend, propose latency optimizations, build an eval set, iteratively improve an app against an existing eval, or migrate preserved thinking |
 | `/claude-approvals [what to change or explain]` | Skill command to edit, explain, or tune a Claude Approvals policy file or classifier; requires Claude Code v2.1.331 or later and feature-flag fetching |
 | `/cd <path>` | Move the current session to a new working directory |
 | `/chrome` | Configure Claude in Chrome settings |
@@ -284,9 +285,10 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 | `/logout` | Sign out from your Anthropic account |
 | `/loop [interval] [prompt]`, `/proactive [interval] [prompt]` | Skill command to run a prompt repeatedly while the session stays open |
 | `/mcp [reconnect (<server>\|all)\|enable\|disable [<server>\|all]]` | Manage MCP server connections and OAuth; reconnect, enable, or disable a server or all servers |
-| `/memory` | Edit CLAUDE.md memory files |
+| `/memory` | Edit CLAUDE.md files, enable or disable auto memory, and view auto memory entries |
 | `/mobile`, `/ios`, `/android` | Show a QR code to download the Claude mobile app |
 | `/model [model]` | Select or change the AI model |
+| `/motion [brief]` | Skill command to make a new animation from a brief as a Claude Motion artifact; requires Claude Code v2.1.323 or later |
 | `/passes` | Share a free week of Claude Code with friends |
 | `/permissions`, `/allowed-tools` | View or update permissions |
 | `/plan [description]` | Enter plan mode directly from the prompt |
@@ -353,7 +355,7 @@ Claude Code is an agentic coding tool by Anthropic that lives in your terminal, 
 
 ## Antigravity CLI
 
-**Version:** v1.5.24
+**Version:** v1.5.25
 **Vendor:** Google
 **Documentation:** [antigravity.google/docs](https://antigravity.google/docs/getting-started/)
 **Commands Docs:** [CLI Commands Reference](https://antigravity.google/docs/cli/reference)
@@ -371,7 +373,7 @@ Google Antigravity CLI (`agy`) is the terminal surface for Antigravity agents an
 | `/agy-customizations [request]` | Load the customization reference so the agent can create, fix, or explain rules, skills, plugins, hooks, and MCP servers |
 | `/antigravity-guide [question]` | Ask how to use or configure Antigravity and get an answer from the official documentation |
 | `/artifact` | Open the Artifact Review panel |
-| `/boost <task>` | Run on-demand multi-agent deep reasoning loops (paid plans) |
+| `/boost <task>` | Run on-demand multi-agent deep reasoning loops |
 | `/browser <task>` | Delegate web browsing, UI verification, and in-browser debugging to the browser subagent |
 | `/btw <query>` | Ask a side question in the background without interrupting the main conversation |
 | `/changelog` | Open the interactive release notes viewer or print CLI changes in headless mode |
@@ -408,7 +410,7 @@ Google Antigravity CLI (`agy`) is the terminal surface for Antigravity agents an
 | `/rewind`, `/undo` | Roll back your conversation history to a previous message |
 | `/run-workflow <task>` | Write and run a script that orchestrates many agents in parallel and sequential phases |
 | `/schedule <when> <task>` | Set a one-shot timer or recurring cron schedule that wakes the agent with an instruction |
-| `/skills [reload]` | Browse loaded local and global Agent Skills, or reload skills from disk |
+| `/skills [reload]` | Browse loaded local and global Agent Skills; `/skills reload` reloads skills from disk |
 | `/statusline [on\|off\|<command>\|delete]` | Open the Status Bar customization overlay, toggle the status bar, set a custom renderer script, or reset it |
 | `/tasks` | Open the Task Manager panel to monitor background shell execution logs |
 | `/swarm <task>` | Run a swarm of named workers and a verifier that coordinate on a shared message board (preview) |
@@ -418,7 +420,7 @@ Google Antigravity CLI (`agy`) is the terminal surface for Antigravity agents an
 | `/thinking [on\|off]` | Stream the model's full thinking live in the transcript |
 | `/title [on\|off]` | Toggle or set terminal window title updates |
 | `/usage`, `/quota` | Display model quota usage |
-| `/voice [live\|dictate]` | Talk with the agent by voice (`/voice live`) or dictate a prompt (`/voice dictate`) |
+| `/voice [live\|dictate]` | Talk with the agent by voice (`/voice live`) or dictate a prompt (`/voice dictate`); `/record` always dictates |
 
 Every defined skill, including plugin skills, also becomes a `/<skill-name>` command. `@path` attaches a file or directory, `@<subagent-name>` messages a subagent, and `!` at the start of a prompt runs a terminal command.
 
@@ -488,7 +490,7 @@ Run from the shell as `agy <subcommand>` without starting the TUI.
 
 ## Pi Coding Agent
 
-**Version:** v1.7.0
+**Version:** v1.8.0
 **Vendor:** Earendil
 **Documentation:** [pi.dev/docs](https://pi.dev/docs/latest)
 **Commands Docs:** [Slash Commands](https://pi.dev/docs/latest/slash-commands)
